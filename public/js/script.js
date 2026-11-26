@@ -405,7 +405,9 @@ let createformfield = (field, fieldkey) => {
 
     if (field.type == "datebox") {
        
-        formhtml +=  `<div><label for="${fieldkey}">Date</label>
+        // Fältets etikett renderas redan ovan (for="${fieldkey}") - en andra
+        // <label> för samma fält ger "Multiple form labels" i WAVE.
+        formhtml +=  `<div>
         <input 
             ${field.enabled ? '' : 'disabled'}
             1readonly="readonly" 
@@ -688,10 +690,9 @@ function attachInputListener(type) {
 ////////////////////////////////////////////////////
 let createModals = () => {
     const primomodalHTML = `
-        <div id="primoModal" class="custom-modal" role="dialog" aria-modal="true" hidden>
+        <div id="primoModal" class="custom-modal" role="dialog" aria-modal="true" aria-labelledby="primoModalTitle" hidden>
             <div class="custom-modal-content">
-                <div class="custom-modal-header">
-                <h5 class="custom-modal-title" id="primoModalTitle"></h5>
+                <div class="custom-modal-header" id="primoModalHeader">
                 <button id="primoModalClose" aria-label="Close">&times;</button>
                 </div>
                 <div class="custom-modal-body" id="primoModalBody"></div>
@@ -1344,8 +1345,16 @@ let submitform =  (event) => {
 ////////////////////////////////////////////////////
 function showPrimoModal(titleText, linkText, linkUrl) {
     const primoModal = document.getElementById("primoModal");
-    const primoModalTitle = document.getElementById("primoModalTitle");
     const primoModalBody = document.getElementById("primoModalBody");
+    // Rubriken skapas först när modalen visas, så att sidan aldrig har en
+    // tom rubrik (WAVE: "Empty heading").
+    let primoModalTitle = document.getElementById("primoModalTitle");
+    if (!primoModalTitle) {
+        primoModalTitle = document.createElement("h5");
+        primoModalTitle.className = "custom-modal-title";
+        primoModalTitle.id = "primoModalTitle";
+        document.getElementById("primoModalHeader").prepend(primoModalTitle);
+    }
     primoModalTitle.textContent = titleText;
     primoModalBody.innerHTML = `<a href="${linkUrl}" class="break-link" target="_blank">${linkText}</a>`;
     primoModal.removeAttribute("hidden");
