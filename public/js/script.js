@@ -690,7 +690,7 @@ function attachInputListener(type) {
 ////////////////////////////////////////////////////
 let createModals = () => {
     const primomodalHTML = `
-        <div id="primoModal" class="custom-modal" role="dialog" aria-modal="true" aria-labelledby="primoModalTitle" hidden>
+        <div id="primoModal" class="custom-modal" role="dialog" aria-modal="true" hidden>
             <div class="custom-modal-content">
                 <div class="custom-modal-header" id="primoModalHeader">
                 <button id="primoModalClose" aria-label="Close">&times;</button>
@@ -1354,6 +1354,9 @@ function showPrimoModal(titleText, linkText, linkUrl) {
         primoModalTitle.className = "custom-modal-title";
         primoModalTitle.id = "primoModalTitle";
         document.getElementById("primoModalHeader").prepend(primoModalTitle);
+        // Kopplas först nu, när rubriken finns - annars pekar
+        // aria-labelledby på ett id som inte finns (WAVE: "Broken ARIA reference").
+        primoModal.setAttribute("aria-labelledby", "primoModalTitle");
     }
     primoModalTitle.textContent = titleText;
     primoModalBody.innerHTML = `<a href="${linkUrl}" class="break-link" target="_blank">${linkText}</a>`;
